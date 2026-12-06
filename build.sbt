@@ -1,3 +1,5 @@
+import Dependencies._
+
 ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / organization := "io.github.max-peroch"
 ThisBuild / homepage     := Some(uri("https://github.com/max-peroch/sound4s"))
@@ -49,13 +51,13 @@ lazy val sound4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
     againstLastRelease,
     name := "sound4s",
     libraryDependencies ++= Seq(
-      "org.typelevel" %% "cats-effect"       % "3.7.1",
-      "co.fs2"        %% "fs2-io"            % "3.16.0",
-      "co.fs2"        %% "fs2-core"          % "3.16.0",
-      "org.typelevel" %% "log4cats-core"     % "2.8.0",
-      "org.scalameta" %% "munit"             % "1.3.6" % Test,
-      "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test,
-      "org.typelevel" %% "log4cats-noop"     % "2.8.0" % Test
+      catsEffect,
+      fs2Io,
+      fs2Core,
+      log4catsCore,
+      munit,
+      munitCatsEffect,
+      log4catsNoop
     )
   )
 
@@ -68,10 +70,10 @@ lazy val sound4sOtel4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
     againstLastRelease,
     name := "sound4s-otel4s",
     libraryDependencies ++= Seq(
-      "org.typelevel" %% "otel4s-core-metrics" % "1.2.0",
-      "org.typelevel" %% "otel4s-core-trace"   % "1.2.0",
-      "org.scalameta" %% "munit"               % "1.3.6"  % Test,
-      "org.typelevel" %% "munit-cats-effect"   % "2.2.1"  % Test,
-      "org.typelevel" %% "otel4s-sdk-testkit"  % "0.19.5" % Test
+      otel4sCoreMetrics,
+      otel4sCoreTrace,
+      munit,
+      munitCatsEffect,
+      otel4sSdkTestkit
     )
   )
