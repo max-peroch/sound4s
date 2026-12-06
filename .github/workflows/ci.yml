@@ -6,12 +6,16 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  linux:
     # Zulu, for a release that has the fix for CVE-2026-91403: the JDK's trust
     # store is what the build downloads its dependencies by.
-    name: Build and Test
+    name: Linux
     runs-on: ubuntu-latest
     steps:
       - name: Checkout current branch (full)
@@ -23,7 +27,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: zulu
-          java-version: '17'
+          java-version: '25'
           cache: sbt
 
       - name: Setup sbt
@@ -40,10 +44,16 @@ jobs:
       - name: Generate documentation
         run: sbt doc
 
+      # Before 1.0 a release may break compatibility, so this reports and does
+      # not fail the build.
+      - name: Report binary compatibility with the last release
+        continue-on-error: true
+        run: sbt mimaReportBinaryIssues
+
   # Scala Native links against the platform's audio stack, so its tests also run
   # on macOS (CoreAudio), apart from the Linux build above.
   macos:
-    name: Test Scala Native on macOS
+    name: macOS
     runs-on: macos-15
     steps:
       - name: Checkout current branch (full)
@@ -55,7 +65,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: zulu
-          java-version: '17'
+          java-version: '25'
           cache: sbt
 
       - name: Setup sbt
@@ -66,8 +76,8 @@ jobs:
 
   publish:
     name: Publish Artifacts
-    needs: [build, macos]
-    if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, macos]
+    if: github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout current branch (full)
@@ -79,7 +89,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: zulu
-          java-version: '17'
+          java-version: '25'
           cache: sbt
 
       - name: Setup sbt
