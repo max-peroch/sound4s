@@ -19,6 +19,17 @@ ThisBuild / scalacOptions     := Seq(
 // Linking a Scala Native binary needs a lot of memory; do one at a time.
 Global / concurrentRestrictions += Tags.limit(NativeTags.Link, 1)
 
+// Checked, in binary compatibility, against the version released before the one being built
+// (`mimaReportBinaryIssues`).
+lazy val againstLastRelease = Seq(
+  mimaPreviousArtifacts := previousStableVersion.value
+    .map(version => organization.value %% moduleName.value % version)
+    .toSet
+)
+
+// The JVM build runs on Java 17 (javax.sound.sampled), whatever JDK builds it.
+lazy val java17 = Seq(scalacOptions ++= Seq("-release", "17"))
+
 lazy val root = rootProject
   .aggregate(
     sound4s.jvm,
@@ -33,7 +44,9 @@ lazy val root = rootProject
 lazy val sound4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Full)
   .in(file("sound4s"))
+  .jvmSettings(java17)
   .settings(
+    againstLastRelease,
     name := "sound4s",
     libraryDependencies ++= Seq(
       "org.typelevel" %% "cats-effect"       % "3.7.1",
@@ -50,7 +63,9 @@ lazy val sound4sOtel4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Pure)
   .in(file("sound4s-otel4s"))
   .dependsOn(sound4s)
+  .jvmSettings(java17)
   .settings(
+    againstLastRelease,
     name := "sound4s-otel4s",
     libraryDependencies ++= Seq(
       "org.typelevel" %% "otel4s-core-metrics" % "1.2.0",
