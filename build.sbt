@@ -21,18 +21,18 @@ Global / concurrentRestrictions += Tags.limit(NativeTags.Link, 1)
 
 lazy val root = rootProject
   .aggregate(
-    core.jvm,
-    core.js,
-    core.native,
-    otel4s.jvm,
-    otel4s.js,
-    otel4s.native
+    sound4s.jvm,
+    sound4s.js,
+    sound4s.native,
+    sound4sOtel4s.jvm,
+    sound4sOtel4s.js,
+    sound4sOtel4s.native
   )
   .settings(publish / skip := true)
 
-lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
+lazy val sound4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Full)
-  .in(file("core"))
+  .in(file("sound4s"))
   .settings(
     name := "sound4s",
     libraryDependencies ++= Seq(
@@ -46,10 +46,10 @@ lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
     )
   )
 
-lazy val otel4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
+lazy val sound4sOtel4s = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Pure)
-  .in(file("otel4s"))
-  .dependsOn(core)
+  .in(file("sound4s-otel4s"))
+  .dependsOn(sound4s)
   .settings(
     name := "sound4s-otel4s",
     libraryDependencies ++= Seq(

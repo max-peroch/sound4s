@@ -62,7 +62,7 @@ jobs:
         uses: sbt/setup-sbt@v1
 
       - name: Test
-        run: sbt coreNative/test
+        run: sbt sound4sNative/test
 
   publish:
     name: Publish Artifacts
