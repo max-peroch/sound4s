@@ -22,7 +22,7 @@ object Dependencies {
   val otel4sCoreMetrics =
     "org.typelevel" %% "otel4s-core-metrics" % otel4sVersion
   val otel4sSdkTestkit =
-    "org.typelevel" %% "otel4s-sdk-testkit" % "0.19.5" % Test
+    "org.typelevel" %% "otel4s-sdk-testkit" % "0.19.6" % Test
 
   // Testing
   val munit           = "org.scalameta" %% "munit"             % "1.3.6" % Test
