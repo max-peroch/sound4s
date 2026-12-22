@@ -25,6 +25,6 @@ object Dependencies {
     "org.typelevel" %% "otel4s-sdk-testkit" % "0.19.6" % Test
 
   // Testing
-  val munit           = "org.scalameta" %% "munit"             % "1.3.6" % Test
+  val munit           = "org.scalameta" %% "munit"             % "1.3.7" % Test
   val munitCatsEffect = "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test
 }
